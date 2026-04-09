@@ -5,9 +5,7 @@ import org.example.model.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Лексер — разбивает строку на токены
- */
+
 public class Lexer {
 
     private final String input;

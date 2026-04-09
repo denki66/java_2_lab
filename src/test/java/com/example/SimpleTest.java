@@ -48,4 +48,5 @@ class SampleTest {
 
         assertThrows(RuntimeException.class, lexer::tokenize);
     }
+
 }
