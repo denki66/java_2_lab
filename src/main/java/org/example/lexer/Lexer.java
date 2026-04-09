@@ -5,16 +5,35 @@ import org.example.model.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Лексический анализатор.
+ *
+ * Разбивает входную строку на список токенов:
+ * числа, операторы, скобки, функции.
+ *
+ * Пример:
+ * "2+sin(3)" → [2, +, sin, (, 3, )]
+ * */
 
 public class Lexer {
 
     private final String input;
     private int pos = 0;
 
+    /**
+     * Создаёт лексер для входной строки.
+     *
+     * @param input математическое выражение
+     * */
     public Lexer(String input) {
         this.input = input.replaceAll("\\s+", "");
     }
 
+    /**
+     * Преобразует строку в список токенов.
+     *
+     * @return список токенов
+     * */
     public List<Token> tokenize() {
         List<Token> tokens = new ArrayList<>();
 
@@ -56,6 +75,9 @@ public class Lexer {
         return tokens;
     }
 
+    /**
+     * Считывает число из строки.
+     * */
     private Token number() {
         StringBuilder sb = new StringBuilder();
 
@@ -67,6 +89,9 @@ public class Lexer {
         return new Token(TokenType.NUMBER, sb.toString());
     }
 
+    /**
+     * Считывает идентификатор (функцию).
+     */
     private Token identifier() {
         StringBuilder sb = new StringBuilder();
 
@@ -80,6 +105,5 @@ public class Lexer {
             return new Token(TokenType.FUNCTION, name);
         }
 
-        return new Token(TokenType.VARIABLE, name);
-    }
+        throw new RuntimeException("Неизвестная функция: " + name);    }
 }

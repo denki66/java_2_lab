@@ -5,15 +5,35 @@ import org.example.model.TokenType;
 
 import java.util.List;
 
+
+/**
+ * Синтаксический анализатор и вычислитель выражения.
+ *
+ * Поддерживает:
+ * - операторы "+", "-", "*" , "/"
+ * - скобки
+ * - функции sin(), cos()
+ *
+ * Использует рекурсивный спуск.
+ * */
 public class Parser {
 
     private final List<Token> tokens;
     private int pos = 0;
 
+    /**
+     * @param tokens список токенов от Lexer
+     * */
     public Parser(List<Token> tokens) {
         this.tokens = tokens;
     }
 
+    /**
+     * Запускает вычисление выражения.
+     *
+     * @return результат вычисления
+     * @throws RuntimeException если выражение содержит ошибки или лишние символы
+     * */
     public double parse() {
         double result = expression();
 
@@ -24,7 +44,9 @@ public class Parser {
         return result;
     }
 
-
+    /**
+     * Обрабатывает выражения уровня + и -.
+     * */
     private double expression() {
         double result = term();
 
@@ -42,6 +64,9 @@ public class Parser {
         return result;
     }
 
+    /**
+     * Обрабатывает выражения уровня * и /.
+     * */
     private double term() {
         double result = factor();
 
@@ -65,6 +90,10 @@ public class Parser {
         return result;
     }
 
+    /**
+     * Обрабатывает базовые элементы выражения:
+     * число, функцию или выражение в скобках.
+     * */
     private double factor() {
         Token token = current();
 
@@ -91,7 +120,14 @@ public class Parser {
         throw new RuntimeException("Ошибка в выражении: " + token.getValue());
     }
 
-
+    /**
+     * Применяет математическую функцию к аргументу.
+     *
+     * @param func имя функции (sin, cos)
+     * @param value аргумент функции
+     * @return результат вычисления функции
+     * @throws RuntimeException если функция неизвестна
+     * */
     private double applyFunction(String func, double value) {
         switch (func) {
             case "sin":
@@ -103,7 +139,13 @@ public class Parser {
         }
     }
 
-
+    /**
+     * Проверяет текущий токен и при совпадении с ожидаемым
+     * сдвигает позицию вперёд.
+     *
+     * @param type ожидаемый тип токена
+     * @return true если токен совпал, иначе false
+     * */
     private boolean match(TokenType type) {
         if (current().getType() == type) {
             pos++;
@@ -112,6 +154,11 @@ public class Parser {
         return false;
     }
 
+    /**
+     * Возвращает текущий токен без сдвига позиции.
+     *
+     * @return текущий токен
+     * */
     private Token current() {
         return tokens.get(pos);
     }
